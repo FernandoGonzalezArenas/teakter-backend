@@ -37,15 +37,17 @@ private final RabbitTemplate rabbitTemplate;
                     .build();
 
             userRepository.save(admin);
+log.info("se guardo el usuario administrador en la base de datos");
 
             try {
-                Thread.sleep(3000);
+//                Thread.sleep(3000);
 
                 Long userId = admin.getId();
                 String publicUserId = admin.getPublicUserId();
                 String username = admin.getUsername();
                 UserRabbitDto message = new UserRabbitDto(userId, publicUserId, username);
                 rabbitTemplate.convertAndSend(RabbitMQConfig.USER_EXCHANGE, RabbitMQConfig.USER_CREATE_RK, message);
+                log.info("enviados los datos de el usuario adiministrador (){}, {}, {}", userId, username, publicUserId);
             } catch (Exception e){
                 log.error("no se pudo conectar a rabbitMQ (posible entorno de pruebas): {}", e);
             }

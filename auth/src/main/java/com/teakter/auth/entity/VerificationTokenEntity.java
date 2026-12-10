@@ -3,6 +3,7 @@ package com.teakter.auth.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Entity
@@ -26,6 +27,6 @@ public class VerificationTokenEntity {
     private UserEntity user;
 
 @Column(nullable = false)
-    private LocalDateTime expiryDate;
+    private Instant expiryDate;
 
 }

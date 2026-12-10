@@ -19,6 +19,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.UUID;
@@ -56,7 +57,7 @@ public void register(RegisterRequest request){
     VerificationTokenEntity verificationToken=VerificationTokenEntity.builder()
             .token(token)
             .user(user)
-            .expiryDate(LocalDateTime.now().plusHours(24))
+            .expiryDate(Instant.now().plusSeconds(86400))
             .build();
     verificationTokenRepository.save(verificationToken);
 
@@ -92,7 +93,6 @@ AuthResponse newTokens=refreshTokenService.generateTokensForUser(request.getUser
 
 //se registra el refresh token en la base de datos
 refreshTokenService.registerRefresh(newTokens.getRefreshToken(), request.getUsername());
-    System.out.println("refreshToken registrado en la base de datos");
 
 //se retornan los nuevos tokens
     return newTokens;
@@ -109,7 +109,7 @@ public void verifyAccount(String token){
     VerificationTokenEntity verificationToken=verificationTokenRepository.findByToken(token)
         .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "token invalido o inexistente"));
 
-if (verificationToken.getExpiryDate().isBefore(LocalDateTime.now())){
+if (verificationToken.getExpiryDate().isBefore(Instant.now())){
     verificationTokenRepository.delete(verificationToken);
     throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "el token de verificacion ha expirado");
 }

@@ -23,6 +23,9 @@ public static final String USER_EXCHANGE = "user.exchange";
 //cola donde el reseptor escuchara a el microservicio emisor (admin-emisor, auth-reseptor)
 public static final String AUTH_BAN_QUEUE="auth.user.ban.queue";
 
+    //nombre de la cola donde se resibiran los mensajes de creacion de perfil
+    public static final String USER_CREATE_QUEUE="user.profile.create.queue";
+
 //mismo nombre de exchange en los 2 microsservicios para que se encuentren
 public static final String ADMIN_EXCHANGE="admin.exchange";
 
@@ -52,7 +55,19 @@ public Binding bindingBan(Queue banQueue, TopicExchange adminExchange){
             .with("user.baned"); //routing key
 }
 
-//traductor de objetos a JSON
+    @Bean
+    public Queue createQueue(){
+        return new Queue(USER_CREATE_QUEUE, true);
+    }
+
+    @Bean
+    public Binding bindingCreate(Queue createQueue, TopicExchange userExchange){
+        return BindingBuilder.bind(createQueue)
+                .to(userExchange)
+                .with("user.create");
+    }
+
+    //traductor de objetos a JSON
 @Bean
     public Jackson2JsonMessageConverter messageConverter(){
     return new Jackson2JsonMessageConverter();

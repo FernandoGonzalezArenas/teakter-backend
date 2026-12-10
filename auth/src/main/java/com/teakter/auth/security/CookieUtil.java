@@ -11,7 +11,7 @@ return createCookie("accessToken", token, "/", 15 * 60);
 }
 
 public ResponseCookie createRefreshTokenCookie(String token){
-    return createCookie("refreshToken", token, "/auth", 7 * 24 * 60 * 60);
+    return createCookie("refreshToken", token, "/", 7 * 24 * 60 * 60);
 }
 
 public ResponseCookie deleteAccessTokenCookie(){
@@ -19,7 +19,7 @@ public ResponseCookie deleteAccessTokenCookie(){
 }
 
 public ResponseCookie deleteRefreshTokenCookie(){
-    return deleteCookie("refreshToken", "/auth");
+    return deleteCookie("refreshToken", "/");
 }
 
 private ResponseCookie createCookie(String name, String value, String path, long maxAgeSeconds){

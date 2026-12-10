@@ -33,7 +33,7 @@ public class TokenCleanupServiceTest {
 void  deleteExpiredTokens_invocaRepoConAhora(){
     cleanupService.deleteExpiredTokens();
     verify(refreshTokenRepository, times(1)).deleteAllByExpiryDateBefore(any(Instant.class));
-    verify(verificationTokenRepository, times(1)).deleteAllByExpiryDateBefore(any(LocalDateTime.class));
+    verify(verificationTokenRepository, times(1)).deleteAllByExpiryDateBefore(any(Instant.class));
 }
 
 }

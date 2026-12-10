@@ -94,7 +94,7 @@ return result.map(this::mapToDto);
         PageRequest pageable=PageRequest.of(0, limit);
         List<VideoEntity> videos= videoRepository.findNextLongVideos(lastCreatedAt, pageable);
 
-        if (videos.isEmpty())log.info("no hay videos para retornar");
+        if (videos.isEmpty()) return Collections.emptyList();
 
         return videos.stream().map(this::mapToDto).collect(Collectors.toList());
     }

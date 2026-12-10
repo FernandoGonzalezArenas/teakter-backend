@@ -18,8 +18,6 @@ import java.util.List;
 @Component
 public class GatewayHeaderFilter extends OncePerRequestFilter {
 
-    private int contador=0;
-
     @Override
     public void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException{
         String userId_str=request.getHeader("X-User-Id");

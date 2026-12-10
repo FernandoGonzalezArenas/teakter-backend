@@ -15,7 +15,6 @@ private final VideoService videoService;
 
 @RabbitListener(queues = "user.ban.video.queue")
     public void handleUserBanned(String userId){
-    log.info("dentro de el listener para elimminar los videos de el usuario baneado identificado con el id = {}", userId);
     videoService.processUserBannedInternal(userId);
 }
 

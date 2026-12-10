@@ -22,6 +22,7 @@ private final UserService userService;
     String publicUsserId=message.getPublicUserId();
     String username=message.getUsername();
 
+log.info("resibidos los datos para crear el perfil (){}, {}, {}", id, username, publicUsserId);
     //llamamos a el metodo para crear el perfil
     userService.createInitialProfile(id, publicUsserId, username);
 }

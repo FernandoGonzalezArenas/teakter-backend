@@ -28,13 +28,13 @@ private final VerificationTokenRepository verificationTokenRepository;
     refreshTokenRepository.deleteAllByExpiryDateBefore(Instant.now());
 
     //borra tokens de verificacion de correo expirados
-    verificationTokenRepository.deleteAllByExpiryDateBefore(LocalDateTime.now());
+    verificationTokenRepository.deleteAllByExpiryDateBefore(Instant.now());
 }
 
 @Transactional
     @Scheduled(cron = "0 0 2 * * ?")
     public void purgeUnverifiedUsers(){
-    LocalDateTime limit=LocalDateTime.now().minusHours(24);
+    Instant limit=Instant.now().minusSeconds(86400);
 
 //buscar los usuarios que tengan tokens expirados hace mas de 24 horas
     List<UserEntity> unverifiedUsers=userRepository.findByIsVerifiedFalseAndCreatedAtBefore(limit);
